@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login & wallet — HairSaaz</title><meta name="claude:search" content="Website for HairSaaz, an app to try haircuts and beard styles on your own photo with AI and book a salon. Has feature sections for customers and salons, pricing plans, FAQ, download page and policy pages. Teal and purple design."><meta name="description" content="HairSaaz — try a haircut on your own photo with AI and book it at a salon near you."><link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head><body><header class="nav"><div class="wrap"><a class="brand" href="index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0F766E"/><path d="M14 22h36v6H14z" fill="#fff"/><path d="M17 28v14M23 28v18M29 28v14M35 28v18M41 28v14M47 28v18" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M12 50c8-6 14 6 22 0s14 6 18 0" stroke="#F2B33D" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+HairSaaz</a>
+<nav><a href="index.html#customers"><span class="l-en">For customers</span><span class="l-hi">ग्राहकों के लिए</span></a><a href="index.html#salons"><span class="l-en">For salons</span><span class="l-hi">सैलून के लिए</span></a><a href="index.html#pricing"><span class="l-en">Pricing</span><span class="l-hi">कीमत</span></a><a href="index.html#faq"><span class="l-en">FAQ</span><span class="l-hi">सवाल</span></a><a href="account.html"><span class="l-en">Login</span><span class="l-hi">लॉगिन</span></a><a class="btn teal" href="download.html"><span class="l-en">Get the app</span><span class="l-hi">ऐप पाएँ</span></a><button class="lang" id="lang" type="button" aria-label="Language"><span class="l-en">हिंदी</span><span class="l-hi">English</span></button></nav></div></header><div class="doc" id="acct">
+<h1><span class="l-en">Login & wallet</span><span class="l-hi">लॉगिन और वॉलेट</span></h1>
+<p><span class="l-en">Log in with your HairSaaz customer account (mobile number + PIN) to see your wallet and add money for AI try-on photos (₹5 per photo). The same account works in the HairSaaz app.</span><span class="l-hi">अपने HairSaaz ग्राहक खाते (मोबाइल नंबर + PIN) से लॉगिन करें, वॉलेट देखें और AI ट्राई-ऑन फोटो के लिए पैसे डालें (₹5 प्रति फोटो)। यही खाता HairSaaz ऐप में भी चलता है।</span></p>
+
+<div id="out">
+<div class="grid g2" style="margin-top:20px">
+<form class="card" id="loginF">
+<h3><span class="l-en">Log in</span><span class="l-hi">लॉगिन</span></h3>
+<label><span class="l-en">Mobile number</span><span class="l-hi">मोबाइल नंबर</span><br><input name="phone" inputmode="numeric" maxlength="10" required autocomplete="username"></label><br>
+<label>PIN<br><input name="pin" type="password" inputmode="numeric" maxlength="6" required autocomplete="current-password"></label><br>
+<button class="btn teal" type="submit"><span class="l-en">Log in</span><span class="l-hi">लॉगिन करें</span></button>
+</form>
+<form class="card" id="signF">
+<h3><span class="l-en">New account</span><span class="l-hi">नया खाता</span></h3>
+<label><span class="l-en">Name</span><span class="l-hi">नाम</span><br><input name="name" maxlength="60" required autocomplete="name"></label><br>
+<label><span class="l-en">Mobile number</span><span class="l-hi">मोबाइल नंबर</span><br><input name="phone" inputmode="numeric" maxlength="10" required autocomplete="username"></label><br>
+<label><span class="l-en">PIN (4–6 digits)</span><span class="l-hi">PIN (4–6 अंक)</span><br><input name="pin" type="password" inputmode="numeric" maxlength="6" required autocomplete="new-password"></label><br>
+<label><input type="checkbox" name="terms" required> <span class="l-en">I accept the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a></span><span class="l-hi">मैं <a href="terms.html">शर्तें</a> और <a href="privacy.html">प्राइवेसी पॉलिसी</a> मानता/मानती हूँ</span></label><br>
+<button class="btn" type="submit"><span class="l-en">Create account</span><span class="l-hi">खाता बनाएँ</span></button>
+</form>
+</div>
+</div>
+
+<div id="inn" hidden>
+<div class="card" style="margin-top:20px">
+<h3 id="who"></h3>
+<p><span class="l-en">Wallet balance</span><span class="l-hi">वॉलेट में</span>: <b id="bal" style="font-size:1.4em"></b></p>
+<p><span class="l-en">1 AI photo = ₹5</span><span class="l-hi">1 AI फोटो = ₹5</span></p>
+<h3><span class="l-en">Add money</span><span class="l-hi">पैसे डालें</span></h3>
+<div id="plans" style="display:flex;gap:10px;flex-wrap:wrap"></div>
+<p id="testNote" hidden style="color:#B45309"><span class="l-en">Test mode: no real money is taken.</span><span class="l-hi">टेस्ट मोड: असली पैसे नहीं कटते।</span></p>
+<h3><span class="l-en">Recent entries</span><span class="l-hi">हाल की एंट्री</span></h3>
+<ul id="led"></ul>
+<button class="btn" type="button" id="outB"><span class="l-en">Log out</span><span class="l-hi">लॉग आउट</span></button>
+</div>
+</div>
+<p id="msg" style="color:#B91C1C"></p>
+<p style="color:#5B6670;font-size:.9em"><span class="l-en">Payments are processed securely by Razorpay. Money added to the wallet is used for AI photos in the app; see the <a href="refund.html">refund policy</a>.</span><span class="l-hi">पेमेंट Razorpay से सुरक्षित होता है। वॉलेट के पैसे ऐप में AI फोटो के लिए हैं; <a href="refund.html">रिफ़ंड पॉलिसी</a> देखें।</span></p>
+</div>
+<style>#acct input[type=text],#acct input:not([type]),#acct input[type=password]{width:100%;max-width:320px;padding:10px;border:1px solid #CBD5E1;border-radius:10px;font-size:16px;margin:4px 0 10px}#acct label{display:inline-block;margin-bottom:4px}#acct button{margin-top:6px;cursor:pointer;border:0}</style>
+<script>
+(function () {
+  const API = 'https://35-200-202-70.sslip.io';
+  const $ = (id) => document.getElementById(id);
+  const lang = () => (document.documentElement.lang === 'hi' ? 'hi' : 'en');
+  let token = '';
+  try { token = sessionStorage.getItem('hs_t') || ''; } catch (e) {}
+  const say = (t) => { $('msg').textContent = t || ''; };
+  async function call(method, p, body) {
+    const h = { 'X-Lang': lang() };
+    if (body) h['Content-Type'] = 'application/json';
+    if (token) h.Authorization = 'Bearer ' + token;
+    const r = await fetch(API + p, { method, headers: h, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.message || ('Error ' + r.status));
+    return j;
+  }
+  function keep(t) { token = t; try { t ? sessionStorage.setItem('hs_t', t) : sessionStorage.removeItem('hs_t'); } catch (e) {} }
+  async function show() {
+    if (!token) { $('out').hidden = false; $('inn').hidden = true; return; }
+    try {
+      const me = await call('GET', '/v1/c/me');
+      $('out').hidden = true; $('inn').hidden = false;
+      $('who').textContent = me.customer && me.customer.name ? me.customer.name : '';
+      $('bal').textContent = '₹' + me.credits;
+      $('testNote').hidden = me.paymentsMode === 'live';
+      const box = $('plans'); box.textContent = '';
+      (me.plans || []).forEach((p) => {
+        const b = document.createElement('button');
+        b.className = 'btn teal'; b.type = 'button';
+        b.textContent = '₹' + p.priceInr + (p.credits !== p.priceInr ? ' → ₹' + p.credits : '');
+        b.onclick = async () => {
+          say(''); b.disabled = true;
+          try { const r = await call('POST', '/v1/c/topup', { planId: p.id }); location.href = r.url; }
+          catch (e) { say(e.message); b.disabled = false; }
+        };
+        box.appendChild(b);
+      });
+      const l = await call('GET', '/v1/c/ledger');
+      const ul = $('led'); ul.textContent = '';
+      (l.items || []).slice(0, 10).forEach((x) => {
+        const li = document.createElement('li');
+        li.textContent = new Date(x.at).toLocaleDateString() + ' · ' + (x.change > 0 ? '+' : '') + '₹' + x.change + ' · ' + (x.note || x.kind);
+        ul.appendChild(li);
+      });
+    } catch (e) { keep(''); say(e.message); $('out').hidden = false; $('inn').hidden = true; }
+  }
+  const val = (f, n) => f.elements[n].value.trim();
+  $('loginF').onsubmit = async (ev) => {
+    ev.preventDefault(); say('');
+    try { const r = await call('POST', '/v1/c/login', { phone: val(ev.target, 'phone'), pin: val(ev.target, 'pin') }); keep(r.token); ev.target.reset(); show(); }
+    catch (e) { say(e.message); }
+  };
+  $('signF').onsubmit = async (ev) => {
+    ev.preventDefault(); say('');
+    const f = ev.target;
+    try { const r = await call('POST', '/v1/c/signup', { name: val(f, 'name'), phone: val(f, 'phone'), pin: val(f, 'pin'), terms: f.elements.terms.checked }); keep(r.token); f.reset(); show(); }
+    catch (e) { say(e.message); }
+  };
+  $('outB').onclick = async () => { try { await call('POST', '/v1/c/logout'); } catch (e) {} keep(''); show(); };
+  show();
+})();
+</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="brand" href="index.html" style="color:#fff"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0F766E"/><path d="M14 22h36v6H14z" fill="#fff"/><path d="M17 28v14M23 28v18M29 28v14M35 28v18M41 28v14M47 28v18" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M12 50c8-6 14 6 22 0s14 6 18 0" stroke="#F2B33D" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+HairSaaz</a><p><span class="l-en">See your new haircut on your own photo, then book it — seamless, AI-assisted salon booking.</span><span class="l-hi">अपनी फ़ोटो पर नया हेयरकट देखें, फिर बुक करें — AI की मदद से आसान सैलून बुकिंग।</span></p></div>
+<div><h4><span class="l-en">Product</span><span class="l-hi">ऐप</span></h4><a href="index.html#customers"><span class="l-en">For customers</span><span class="l-hi">ग्राहकों के लिए</span></a><br><a href="index.html#salons"><span class="l-en">For salons</span><span class="l-hi">सैलून के लिए</span></a><br><a href="index.html#pricing"><span class="l-en">Pricing</span><span class="l-hi">कीमत</span></a><br><a href="download.html"><span class="l-en">Download</span><span class="l-hi">डाउनलोड</span></a></div>
+<div><h4><span class="l-en">Company</span><span class="l-hi">कंपनी</span></h4><a href="contact.html"><span class="l-en">Contact</span><span class="l-hi">संपर्क</span></a><br><a href="account.html"><span class="l-en">Login & wallet</span><span class="l-hi">लॉगिन और वॉलेट</span></a><br><a href="privacy.html">Privacy Policy</a><br><a href="terms.html">Terms of Use</a><br><a href="refund.html">Refund &amp; Cancellation</a></div>
+</div><div class="legal"><span>© 2026 Delulu · HairSaaz · Nokha, Bikaner, Rajasthan 334803 · Made in India 🇮🇳</span><span><a href="mailto:hairsaaz@gmail.com">hairsaaz@gmail.com</a> · <a href="tel:+919358097744">+91 93580 97744</a></span></div></div></footer><script>{const r=document.documentElement,b=document.getElementById('lang');let l='en';try{l=localStorage.getItem('hm_lang')||((navigator.language||'').startsWith('hi')?'hi':'en')}catch(e){}r.lang=l;b.addEventListener('click',()=>{l=r.lang==='hi'?'en':'hi';r.lang=l;try{localStorage.setItem('hm_lang',l)}catch(e){}})}</script></body></html>
